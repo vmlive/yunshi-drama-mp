@@ -1,0 +1,30 @@
+.tabbar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 100rpx;
+  display: flex;
+  align-items: center;
+  background: #fff;
+  border-top: 1rpx solid #ededed;
+  z-index: 999;
+}
+
+.tabbar-item {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100rpx;
+  color: #8a8a8f;
+}
+
+.tabbar-item.active {
+  color: #e64340;
+}
+
+.tabbar-text {
+  font-size: 30rpx;
+  line-height: 1;
+}

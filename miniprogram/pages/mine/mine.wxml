@@ -1,0 +1,50 @@
+<view class="page">
+  <view class="profile">
+    <view class="avatar">漫</view>
+    <view class="profile-info">
+      <view class="nickname">漫剧用户</view>
+      <view class="openid ellipsis">{{isMock ? '演示模式 · 未连接云环境' : '已登录'}}</view>
+    </view>
+  </view>
+
+  <view class="stats-bar">
+    <view class="stat-item">
+      <view class="stat-num">{{myList.length}}</view>
+      <view class="stat-label">观看记录</view>
+    </view>
+    <view class="stat-item">
+      <view class="stat-num">{{favoriteCount}}</view>
+      <view class="stat-label">我的收藏</view>
+    </view>
+    <view class="stat-item">
+      <view class="stat-num">{{likedCount}}</view>
+      <view class="stat-label">我的点赞</view>
+    </view>
+  </view>
+
+  <view class="section">
+    <view class="section-title">最近观看</view>
+    <view wx:if="{{myList.length}}">
+      <view
+        class="history-item"
+        wx:for="{{myList}}"
+        wx:key="dramaId"
+        data-id="{{item.dramaId}}"
+        bindtap="onOpenDrama"
+      >
+        <image class="history-cover" src="{{item.cover}}" mode="aspectFill"></image>
+        <view class="history-info">
+          <view class="history-title ellipsis">{{item.title}}</view>
+          <view class="history-progress muted">
+            看到 {{item.progressText}}
+            <text class="fav-mark" wx:if="{{item.favorited}}">★已收藏</text>
+          </view>
+        </view>
+        <view class="arrow">›</view>
+      </view>
+    </view>
+    <view class="empty" wx:else style="padding:60rpx 20rpx;">
+      <view>还没有观看记录</view>
+    </view>
+  </view>
+</view>

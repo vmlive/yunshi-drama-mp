@@ -1,0 +1,13 @@
+<view class="card" bindtap="onTap" data-id="{{drama._id}}">
+  <view class="cover-wrap">
+    <image class="cover" src="{{drama.cover}}" mode="aspectFill" lazy-load></image>
+    <view class="badge" wx:if="{{drama.status}}">{{drama.status}}</view>
+    <view class="ep-count">{{drama.episodeCount}}集全</view>
+  </view>
+  <view class="info">
+    <view class="title ellipsis">{{drama.title}}</view>
+    <view class="tags">
+      <text class="tag" wx:for="{{drama.categories}}" wx:key="*this">{{item}}</text>
+    </view>
+  </view>
+</view>

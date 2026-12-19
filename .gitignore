@@ -1,0 +1,35 @@
+# ===== 依赖 =====
+node_modules/
+**/node_modules/
+miniprogram_npm/
+**/miniprogram_npm/
+
+# ===== 微信开发者工具本地状态 =====
+project.private.config.json
+.idea/
+.vscode/
+*.code-workspace
+
+# ===== 云函数构建产物 =====
+cloudfunctions/**/node_modules/
+cloudfunctions/**/package-lock.json
+
+# ===== 敏感信息：绝不入库 =====
+# AppSecret、支付密钥、任何 token 都不要写进工程；
+# 当前 config.js 只有占位符，若替换为真实值请用环境变量或本地未跟踪文件。
+*.key
+*.pem
+secrets.json
+.env
+.env.*
+config.local.js
+
+# ===== 系统 / 日志 =====
+.DS_Store
+Thumbs.db
+*.log
+npm-debug.log*
+
+# ===== WorkBuddy 会话运行数据（非交付产物） =====
+# 记忆日志保留在本地，不作为小程序源码推送到远程
+.workbuddy/memory/*.md

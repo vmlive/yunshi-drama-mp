@@ -1,0 +1,8 @@
+{
+  "navigationBarTitleText": "漫剧",
+  "enablePullDownRefresh": true,
+  "backgroundTextStyle": "dark",
+  "usingComponents": {
+    "drama-card": "/components/drama-card/index"
+  }
+}

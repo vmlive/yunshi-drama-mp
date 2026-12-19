@@ -1,0 +1,24 @@
+[
+  {
+    "_id": "d001",
+    "title": "重生之都市觉醒",
+    "description": "普通青年意外觉醒异能，从底层逆袭守护所爱之人。",
+    "categories": ["都市", "异能"],
+    "cover": "cloud://PLACEHOLDER_COVER_D001",
+    "episodeCount": 3,
+    "status": "完结",
+    "hot": 98200,
+    "updateTime": 1734400000000
+  },
+  {
+    "_id": "d002",
+    "title": "剑逆苍穹",
+    "description": "少年持一柄残剑，踏碎诸天，问鼎武道之巅。",
+    "categories": ["玄幻", "热血"],
+    "cover": "cloud://PLACEHOLDER_COVER_D002",
+    "episodeCount": 3,
+    "status": "连载",
+    "hot": 87600,
+    "updateTime": 1734400000000
+  }
+]

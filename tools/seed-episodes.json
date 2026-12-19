@@ -1,0 +1,8 @@
+[
+  { "_id": "e001", "dramaId": "d001", "index": 1, "title": "第1集 觉醒之夜", "duration": 95, "cover": "cloud://PLACEHOLDER_E001_COVER", "videoUrl": "PLACEHOLDER_OVERSIGHT_VIDEO_URL_001" },
+  { "_id": "e002", "dramaId": "d001", "index": 2, "title": "第2集 初次交锋", "duration": 92, "cover": "cloud://PLACEHOLDER_E002_COVER", "videoUrl": "PLACEHOLDER_OVERSIGHT_VIDEO_URL_002" },
+  { "_id": "e003", "dramaId": "d001", "index": 3, "title": "第3集 反转", "duration": 100, "cover": "cloud://PLACEHOLDER_E003_COVER", "videoUrl": "PLACEHOLDER_OVERSIGHT_VIDEO_URL_003" },
+  { "_id": "e004", "dramaId": "d002", "index": 1, "title": "第1集 残剑", "duration": 88, "cover": "cloud://PLACEHOLDER_E004_COVER", "videoUrl": "PLACEHOLDER_OVERSIGHT_VIDEO_URL_004" },
+  { "_id": "e005", "dramaId": "d002", "index": 2, "title": "第2集 试炼", "duration": 90, "cover": "cloud://PLACEHOLDER_E005_COVER", "videoUrl": "PLACEHOLDER_OVERSIGHT_VIDEO_URL_005" },
+  { "_id": "e006", "dramaId": "d002", "index": 3, "title": "第3集 破境", "duration": 93, "cover": "cloud://PLACEHOLDER_E006_COVER", "videoUrl": "PLACEHOLDER_OVERSIGHT_VIDEO_URL_006" }
+]

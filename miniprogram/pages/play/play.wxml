@@ -1,0 +1,59 @@
+<view class="page" wx:if="{{drama}}">
+  <!-- 播放器区域 -->
+  <view class="player-wrap">
+    <video
+      wx:if="{{currentEpisode && currentEpisode.videoUrl}}"
+      id="player"
+      class="player"
+      src="{{currentEpisode.videoUrl}}"
+      poster="{{currentEpisode.cover}}"
+      bindtimeupdate="onTimeUpdate"
+      bindended="onEnded"
+      binderror="onVideoError"
+      show-fullscreen-btn
+      show-play-btn
+      enable-play-gesture
+      object-fit="contain"
+    ></video>
+    <view class="player-placeholder" wx:else>
+      <image class="placeholder-cover" src="{{currentEpisode.cover || drama.cover}}" mode="aspectFill"></image>
+      <view class="placeholder-tip">演示模式：素材地址待接入</view>
+    </view>
+  </view>
+
+  <!-- 剧集信息 -->
+  <view class="info">
+    <view class="title-row">
+      <view class="title ellipsis">{{drama.title}}</view>
+      <view class="status">{{drama.status || ''}}</view>
+    </view>
+    <view class="desc">{{drama.description}}</view>
+    <view class="stats">
+      <text class="stat" bindtap="onLike"> {{record.liked ? '♥' : '♡'}} {{record.liked ? '已赞' : '点赞'}}</text>
+      <text class="stat" bindtap="onFavorite"> {{record.favorited ? '★' : '☆'}} {{record.favorited ? '已收藏' : '收藏'}}</text>
+    </view>
+  </view>
+
+  <!-- 选集 -->
+  <view class="episode-section">
+    <view class="section-title">选集 · 共{{episodes.length}}集</view>
+    <view class="episode-grid">
+      <view
+        class="episode {{currentEpisodeId === item._id ? 'active' : ''}}"
+        wx:for="{{episodes}}"
+        wx:key="_id"
+        data-id="{{item._id}}"
+        bindtap="onSelectEpisode"
+      >{{item.index}}</view>
+    </view>
+  </view>
+
+  <view class="notice" wx:if="{{isMock}}">当前为演示数据模式：播放进度、点赞、收藏仅保存在本地，接入云环境后按 openid 归属存储。</view>
+</view>
+
+<view class="page" wx:elif="{{!loading}}">
+  <view class="empty">
+    <view>剧集不存在</view>
+    <view class="muted" style="font-size:24rpx;margin-top:12rpx;">请返回首页重新选择</view>
+  </view>
+</view>

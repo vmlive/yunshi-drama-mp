@@ -1,0 +1,123 @@
+.profile {
+  display: flex;
+  align-items: center;
+  padding: 48rpx 32rpx;
+  background: #fff;
+}
+
+.avatar {
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: 50%;
+  background: #e64340;
+  color: #fff;
+  font-size: 48rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.profile-info {
+  margin-left: 24rpx;
+  overflow: hidden;
+}
+
+.nickname {
+  font-size: 34rpx;
+  font-weight: 500;
+}
+
+.openid {
+  margin-top: 8rpx;
+  font-size: 24rpx;
+  color: #8a8a8f;
+  max-width: 400rpx;
+}
+
+.stats-bar {
+  display: flex;
+  background: #fff;
+  margin-top: 20rpx;
+  padding: 32rpx 0;
+}
+
+.stat-item {
+  flex: 1;
+  text-align: center;
+  border-right: 1rpx solid #ededed;
+}
+
+.stat-item:last-child {
+  border-right: none;
+}
+
+.stat-num {
+  font-size: 40rpx;
+  font-weight: 500;
+  color: #1a1a1a;
+}
+
+.stat-label {
+  margin-top: 6rpx;
+  font-size: 24rpx;
+  color: #8a8a8f;
+}
+
+.section {
+  background: #fff;
+  margin-top: 20rpx;
+  padding: 28rpx 32rpx;
+}
+
+.section-title {
+  font-size: 30rpx;
+  font-weight: 500;
+  margin-bottom: 12rpx;
+}
+
+.history-item {
+  display: flex;
+  align-items: center;
+  padding: 20rpx 0;
+  border-bottom: 1rpx solid #f2f2f2;
+}
+
+.history-item:last-child {
+  border-bottom: none;
+}
+
+.history-cover {
+  width: 120rpx;
+  height: 160rpx;
+  border-radius: 10rpx;
+  flex-shrink: 0;
+  background: #f2f2f3;
+}
+
+.history-info {
+  flex: 1;
+  margin-left: 20rpx;
+  overflow: hidden;
+}
+
+.history-title {
+  font-size: 28rpx;
+  font-weight: 500;
+}
+
+.history-progress {
+  margin-top: 10rpx;
+  font-size: 24rpx;
+}
+
+.fav-mark {
+  color: #e64340;
+  margin-left: 12rpx;
+}
+
+.arrow {
+  font-size: 44rpx;
+  color: #c0c0c4;
+  margin-left: 12rpx;
+}

@@ -1,0 +1,41 @@
+<view class="page">
+  <view class="search-bar">
+    <view class="search-box">
+      <text class="search-icon">搜</text>
+      <input
+        class="search-input"
+        placeholder="搜索剧名、题材"
+        value="{{keyword}}"
+        bindinput="onInput"
+        bindconfirm="onSearch"
+        confirm-type="search"
+      />
+      <text class="clear" wx:if="{{keyword}}" bindtap="onClear">×</text>
+    </view>
+    <view class="search-btn" bindtap="onSearch">搜索</view>
+  </view>
+
+  <view class="hot-words" wx:if="{{!searched}}">
+    <view class="hot-title">热门搜索</view>
+    <view class="hot-list">
+      <text class="hot-word" wx:for="{{hotWords}}" wx:key="*this" data-kw="{{item}}" bindtap="onHotWord">{{item}}</text>
+    </view>
+  </view>
+
+  <view class="result-meta" wx:if="{{searched}}">
+    <text>{{keyword ? '“' + keyword + '” 的搜索结果' : '全部剧集'}} · {{total}} 部</text>
+  </view>
+
+  <view class="grid" wx:if="{{list.length}}">
+    <view class="grid-item" wx:for="{{list}}" wx:key="_id">
+      <drama-card drama="{{item}}" />
+    </view>
+  </view>
+
+  <view class="empty" wx:elif="{{searched && !loading}}">
+    <view>没有找到相关剧集</view>
+    <view class="muted" style="font-size:24rpx;margin-top:12rpx;">换个关键词试试</view>
+  </view>
+
+  <view class="loading" wx:if="{{loading}}">加载中…</view>
+</view>

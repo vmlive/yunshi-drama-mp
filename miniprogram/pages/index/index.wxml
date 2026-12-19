@@ -1,0 +1,36 @@
+<view class="page">
+  <view class="header">
+    <view class="logo">叙辰漫剧</view>
+    <view class="subtitle">好剧，一集接一集</view>
+  </view>
+
+  <scroll-view class="cats" scroll-x enable-flex wx:if="{{categories.length}}">
+    <view
+      class="cat {{category === item ? 'active' : ''}}"
+      wx:for="{{categories}}"
+      wx:key="*this"
+      data-cat="{{item}}"
+      bindtap="onCategory"
+    >{{item}}</view>
+  </scroll-view>
+
+  <view class="section-title">
+    <text class="bar"></text>
+    <text>{{category === '全部' ? '热门推荐' : category + '剧场'}}</text>
+  </view>
+
+  <view class="grid" wx:if="{{list.length}}">
+    <view class="grid-item" wx:for="{{list}}" wx:key="_id">
+      <drama-card drama="{{item}}" />
+    </view>
+  </view>
+
+  <view class="empty" wx:elif="{{!loading}}">
+    <view>暂无剧集</view>
+    <view class="muted" style="font-size:24rpx;margin-top:12rpx;">演示数据模式，接入云环境后导入剧目即可显示</view>
+  </view>
+
+  <view class="loading" wx:if="{{loading}}">加载中…</view>
+  <view class="loading" wx:elif="{{hasMore}}">上拉加载更多</view>
+  <view class="loading" wx:else>{{list.length ? '— 已经到底了 —' : ''}}</view>
+</view>
