@@ -84,3 +84,33 @@ tools/
 - 订阅消息（更新提醒，第二阶段）
 - 版权存证材料（委托方提供）
 - 真实素材与剧目数据（委托方提供）
+
+## 7. 开发流程与 Git 协作约定
+
+### 仓库信息
+
+- 远程仓库：`https://github.com/vmlive/yunshi-drama-mp`
+- 主分支：`main`（已设置上游跟踪 `origin/main`）
+- 协作者 clone 后即可用微信开发者工具导入根目录验证演示模式：
+
+```bash
+git clone https://github.com/vmlive/yunshi-drama-mp.git
+```
+
+### 自动提交约定（开发方必读）
+
+- 工程目录已初始化 Git 仓库；每次会话结束前，若代码有改动，自动执行
+  `git add` → `git commit` → `git push origin main`，commit message 按本次改动主题生成
+  （Conventional Commits 风格，如 `feat: 新增播放页选集`）。
+- 该约定记录在 `.workbuddy/memory/MEMORY.md`，由 WorkBuddy 会话自动遵守，无需手动敲命令。
+- 换电脑或凭据过期时，推送会要求认证：用 **GitHub Personal Access Token** 替代密码，
+  不要把 token 发给任何人或写进代码。
+
+### 安全红线（务必遵守）
+
+1. `miniprogram/config.js` 中的 `ENV_ID` / `USE_MOCK` 与 `project.config.json` 的 `appid`
+   保持占位符；接入真实环境时用本地未跟踪文件或环境变量，**不要把真实值提交入库**。
+2. **AppSecret、支付密钥、任何 token 绝不进仓库**——`.gitignore` 已挡住 `*.key` / `*.pem` / `.env` 等，
+   但根本原则是不把它们写进代码或对话。
+3. `.workbuddy/memory/*.md` 仅本地保留，不作为小程序源码推送。
+4. 推送失败时保留本地 commit，先排查认证原因，不要跳过提交。
